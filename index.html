@@ -1,0 +1,795 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b2b">
+
+  <title>Jungle Routes | Karnataka Bus Booking</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="page-bg"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <a class="brand" href="#" id="brandHome">
+
+      <span class="brand-mark">JR</span>
+
+      <span>
+        <strong>JUNGLE ROUTES</strong>
+        <small>Explore Karnataka, together</small>
+      </span>
+
+    </a>
+
+    <div class="header-right">
+
+      <span class="base-label">
+        <span class="live-dot"></span>
+        Mysuru operating base
+      </span>
+
+      <button
+        class="text-button hidden"
+        id="logoutButton"
+        type="button">
+        Log out
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <main class="app-shell">
+
+    <!-- BOOKING PROGRESS -->
+    <div class="journey-progress hidden" id="journeyProgress">
+
+      <div class="progress-step active" data-progress="1">
+        <span>1</span>
+        <small>Login</small>
+      </div>
+
+      <i></i>
+
+      <div class="progress-step" data-progress="2">
+        <span>2</span>
+        <small>Search</small>
+      </div>
+
+      <i></i>
+
+      <div class="progress-step" data-progress="3">
+        <span>3</span>
+        <small>Bus & seats</small>
+      </div>
+
+      <i></i>
+
+      <div class="progress-step" data-progress="4">
+        <span>4</span>
+        <small>Passengers</small>
+      </div>
+
+      <i></i>
+
+      <div class="progress-step" data-progress="5">
+        <span>5</span>
+        <small>Confirm</small>
+      </div>
+
+    </div>
+
+
+    <!-- SCREEN 1: LOGIN -->
+    <section class="screen active" id="loginScreen" data-screen="login">
+
+      <div class="auth-layout">
+
+        <div class="auth-art">
+
+          <div class="art-orb orb-one"></div>
+          <div class="art-orb orb-two"></div>
+
+          <div class="art-copy">
+
+            <span class="eyebrow light">
+              YOUR KARNATAKA JOURNEY STARTS HERE
+            </span>
+
+            <h1>
+              Take the scenic<br>
+              <em>route.</em>
+            </h1>
+
+            <p>
+              From Mysuru to every corner of Karnataka.
+              Find your bus, choose your seat and travel with ease.
+            </p>
+
+            <div class="art-stats">
+
+              <div>
+                <strong>31</strong>
+                <span>districts</span>
+              </div>
+
+              <div>
+                <strong>1</strong>
+                <span>great journey</span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="art-leaf leaf-a">✦</div>
+          <div class="art-leaf leaf-b">✧</div>
+
+        </div>
+
+
+        <div class="auth-card">
+
+          <span class="eyebrow">WELCOME ABOARD</span>
+
+          <h2>Login to continue</h2>
+
+          <p class="muted">
+            Enter your details to begin booking your journey.
+          </p>
+
+          <form id="loginForm" class="form-stack">
+
+            <label>
+              Full name
+
+              <input
+                id="loginName"
+                type="text"
+                placeholder="Enter your name"
+                autocomplete="name"
+                required>
+            </label>
+
+            <label>
+              Email address
+
+              <input
+                id="loginEmail"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required>
+            </label>
+
+            <label>
+              Password
+
+              <input
+                id="loginPassword"
+                type="password"
+                placeholder="Enter password"
+                minlength="4"
+                autocomplete="current-password"
+                required>
+            </label>
+
+            <button class="primary-button full-button" type="submit">
+              Login and continue <span>→</span>
+            </button>
+
+          </form>
+
+          <p class="demo-note">
+            Demo frontend: login details are not sent to a server.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SCREEN 2: WELCOME -->
+    <section class="screen" id="welcomeScreen" data-screen="welcome">
+
+      <div class="welcome-card">
+
+        <div class="welcome-icon">🌿</div>
+
+        <span class="eyebrow">YOU'RE ALL SET</span>
+
+        <h1>
+          Welcome to the<br>
+          <em>wild side,</em>
+          <span id="welcomeName">traveller</span>!
+        </h1>
+
+        <p>
+          Your next Karnataka adventure is just a few steps away.
+          Let's find the right ride for you.
+        </p>
+
+        <button
+          class="primary-button"
+          id="startSearchButton"
+          type="button">
+
+          Start booking <span>→</span>
+
+        </button>
+
+        <div class="welcome-foot">
+          <span>✓ Easy booking</span>
+          <span>✓ Choose your seat</span>
+          <span>✓ Demo confirmation</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SCREEN 3: SEARCH BUSES -->
+    <section class="screen" id="searchScreen" data-screen="search">
+
+      <div class="section-heading">
+
+        <span class="eyebrow">STEP 1 · PLAN YOUR TRIP</span>
+
+        <h1>
+          Where are you <em>heading?</em>
+        </h1>
+
+        <p>
+          Choose your starting point, destination and travel date.
+        </p>
+
+      </div>
+
+
+      <form id="searchForm" class="search-panel">
+
+        <label class="field-wrap">
+
+          <span>FROM</span>
+
+          <select id="fromCity" required></select>
+
+        </label>
+
+
+        <button
+          class="swap-button"
+          id="swapButton"
+          type="button"
+          aria-label="Swap locations">
+          ⇄
+        </button>
+
+
+        <label class="field-wrap">
+
+          <span>TO</span>
+
+          <select id="toCity" required></select>
+
+        </label>
+
+
+        <label class="field-wrap date-field">
+
+          <span>JOURNEY DATE</span>
+
+          <input
+            id="journeyDate"
+            type="date"
+            required>
+
+        </label>
+
+
+        <button class="primary-button search-button" type="submit">
+          Search buses <span>→</span>
+        </button>
+
+      </form>
+
+
+      <div class="search-hint">
+        <span>🌱</span>
+        Currently showing Karnataka routes only.
+        Mysuru is our operating base.
+      </div>
+
+
+      <div class="district-note">
+
+        <strong>31 Karnataka districts</strong>
+
+        <span>One state. Many places to explore.</span>
+
+      </div>
+
+
+      <button class="back-link" type="button" data-back="welcome">
+        ← Back to welcome
+      </button>
+
+    </section>
+
+
+    <!-- SCREEN 4: BUS RESULTS -->
+    <section class="screen" id="resultsScreen" data-screen="results">
+
+      <div class="results-top">
+
+        <div>
+
+          <span class="eyebrow">STEP 2 · CHOOSE YOUR RIDE</span>
+
+          <h1 id="resultsRouteTitle">
+            Mysuru → Bengaluru Urban
+          </h1>
+
+          <p id="resultsDateText" class="muted"></p>
+
+        </div>
+
+        <button
+          class="outline-button"
+          id="editSearchButton"
+          type="button">
+          Edit search
+        </button>
+
+      </div>
+
+
+      <div class="demo-banner">
+        Sample bus options for frontend demonstration.
+        Times, fares and availability are illustrative, not live schedules.
+      </div>
+
+
+      <div id="busResults" class="bus-list"></div>
+
+
+      <button class="back-link" type="button" data-back="search">
+        ← Back to search
+      </button>
+
+    </section>
+
+
+    <!-- SCREEN 5: 3D SEAT SELECTION -->
+    <section class="screen" id="seatsScreen" data-screen="seats">
+
+      <div class="section-heading compact-heading">
+
+        <span class="eyebrow">STEP 3 · PICK YOUR SEAT</span>
+
+        <h1>
+          Choose your <em>spot.</em>
+        </h1>
+
+        <p id="seatBusSummary">
+          Select your preferred seats inside the bus.
+        </p>
+
+      </div>
+
+
+      <div class="seat-layout">
+
+        <!-- BUS CABIN -->
+        <div class="bus-seat-card">
+
+          <div class="cabin-heading">
+
+            <span>BUS INTERIOR</span>
+
+            <span class="cabin-tag">
+              3D SEAT VIEW
+            </span>
+
+          </div>
+
+
+          <!-- BUS FRONT -->
+          <div class="bus-front">
+
+            <div class="front-windshield">
+
+              <span>FRONT WINDSHIELD</span>
+
+              <strong>DRIVER AREA</strong>
+
+            </div>
+
+            <span class="steering">◉</span>
+
+          </div>
+
+
+          <!-- SEAT LAYOUT GENERATED BY JAVASCRIPT -->
+          <div
+            class="seat-grid"
+            id="seatGrid"
+            aria-label="Interactive 3D bus seat layout">
+          </div>
+
+
+          <div class="cabin-end">
+            REAR OF BUS
+          </div>
+
+
+          <!-- SEAT LEGEND -->
+          <div class="seat-legend">
+
+            <span>
+              <i class="legend-seat available"></i>
+              Available
+            </span>
+
+            <span>
+              <i class="legend-seat selected"></i>
+              Selected
+            </span>
+
+            <span>
+              <i class="legend-seat booked"></i>
+              Booked
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- SEAT SUMMARY -->
+        <aside class="seat-summary-card">
+
+          <span class="eyebrow">YOUR SELECTION</span>
+
+          <h3>Trip summary</h3>
+
+          <div class="summary-route" id="seatRouteSummary"></div>
+
+
+          <div class="summary-line">
+            <span>Selected seats</span>
+            <strong id="selectedSeatsText">None</strong>
+          </div>
+
+
+          <div class="summary-line">
+            <span>Price per seat</span>
+            <strong id="seatPriceText">₹0</strong>
+          </div>
+
+
+          <div class="summary-total">
+            <span>Total fare</span>
+            <strong id="seatTotalText">₹0</strong>
+          </div>
+
+
+          <button
+            class="primary-button full-button"
+            id="continuePassengersButton"
+            type="button"
+            disabled>
+
+            Continue <span>→</span>
+
+          </button>
+
+
+          <p class="small-muted">
+            Select up to 6 available seats.
+          </p>
+
+        </aside>
+
+      </div>
+
+
+      <button class="back-link" type="button" data-back="results">
+        ← Back to buses
+      </button>
+
+    </section>
+
+
+    <!-- SCREEN 6: PASSENGER DETAILS -->
+    <section
+      class="screen"
+      id="passengerScreen"
+      data-screen="passengers">
+
+      <div class="section-heading compact-heading">
+
+        <span class="eyebrow">STEP 4 · PASSENGER DETAILS</span>
+
+        <h1>
+          Who is <em>travelling?</em>
+        </h1>
+
+        <p>
+          Enter the passenger details for each selected seat.
+        </p>
+
+      </div>
+
+
+      <div class="passenger-layout">
+
+
+        <form id="passengerForm" class="passenger-form-card">
+
+          <div id="passengerFields"></div>
+
+
+          <div class="contact-fields">
+
+            <h3>Contact details</h3>
+
+            <div class="two-fields">
+
+              <label>
+                Mobile number
+
+                <input
+                  id="contactPhone"
+                  type="tel"
+                  inputmode="numeric"
+                  pattern="[0-9]{10}"
+                  maxlength="10"
+                  placeholder="10-digit mobile number"
+                  required>
+              </label>
+
+
+              <label>
+                Email address
+
+                <input
+                  id="contactEmail"
+                  type="email"
+                  placeholder="you@example.com"
+                  required>
+              </label>
+
+            </div>
+
+          </div>
+
+
+          <button class="primary-button full-button" type="submit">
+            Confirm booking <span>→</span>
+          </button>
+
+
+          <p class="small-muted">
+            Demo booking. No real payment will be collected.
+          </p>
+
+        </form>
+
+
+        <!-- PASSENGER SUMMARY -->
+        <aside class="seat-summary-card passenger-summary">
+
+          <span class="eyebrow">BOOKING SUMMARY</span>
+
+          <h3 id="passengerRouteSummary">Your journey</h3>
+
+          <div class="summary-line">
+            <span>Bus</span>
+            <strong id="passengerBusText">—</strong>
+          </div>
+
+          <div class="summary-line">
+            <span>Date</span>
+            <strong id="passengerDateText">—</strong>
+          </div>
+
+          <div class="summary-line">
+            <span>Seats</span>
+            <strong id="passengerSeatsText">—</strong>
+          </div>
+
+          <div class="summary-total">
+            <span>Total fare</span>
+            <strong id="passengerTotalText">₹0</strong>
+          </div>
+
+        </aside>
+
+      </div>
+
+
+      <button class="back-link" type="button" data-back="seats">
+        ← Back to seats
+      </button>
+
+    </section>
+
+
+    <!-- SCREEN 7: CONFIRMATION -->
+    <section
+      class="screen"
+      id="confirmationScreen"
+      data-screen="confirmation">
+
+      <div class="confirmation-card">
+
+        <div class="success-mark">✓</div>
+
+        <span class="eyebrow">BOOKING CONFIRMED</span>
+
+        <h1>
+          Your journey is <em>set!</em>
+        </h1>
+
+        <p class="muted">
+          Your demo ticket has been created successfully.
+        </p>
+
+
+        <!-- TICKET -->
+        <div class="ticket" id="ticketContent">
+
+          <div class="ticket-head">
+
+            <div>
+              <strong>JUNGLE ROUTES</strong>
+              <small>Karnataka bus ticket · Demo</small>
+            </div>
+
+            <span class="ticket-status">
+              CONFIRMED
+            </span>
+
+          </div>
+
+
+          <div class="ticket-route">
+
+            <div>
+              <small>FROM</small>
+              <strong id="ticketFrom">—</strong>
+            </div>
+
+            <span>→</span>
+
+            <div>
+              <small>TO</small>
+              <strong id="ticketTo">—</strong>
+            </div>
+
+          </div>
+
+
+          <div class="ticket-details">
+
+            <div>
+              <small>BOOKING ID</small>
+              <strong id="ticketBookingId">—</strong>
+            </div>
+
+            <div>
+              <small>JOURNEY DATE</small>
+              <strong id="ticketDate">—</strong>
+            </div>
+
+            <div>
+              <small>BUS</small>
+              <strong id="ticketBus">—</strong>
+            </div>
+
+            <div>
+              <small>DEPARTURE</small>
+              <strong id="ticketDeparture">—</strong>
+            </div>
+
+            <div>
+              <small>SEATS</small>
+              <strong id="ticketSeats">—</strong>
+            </div>
+
+            <div>
+              <small>TOTAL FARE</small>
+              <strong id="ticketFare">—</strong>
+            </div>
+
+          </div>
+
+
+          <div class="ticket-passengers">
+
+            <small>PASSENGERS</small>
+
+            <div id="ticketPassengers">—</div>
+
+          </div>
+
+
+          <div class="ticket-foot">
+            Thank you for travelling with Jungle Routes.
+            Have a safe journey!
+          </div>
+
+        </div>
+
+
+        <div class="confirmation-actions">
+
+          <button
+            class="primary-button"
+            id="printTicketButton"
+            type="button">
+            Print ticket
+          </button>
+
+          <button
+            class="outline-button"
+            id="newSearchButton"
+            type="button">
+            Book another journey
+          </button>
+
+        </div>
+
+
+        <p class="small-muted">
+          Demo only: this confirmation is stored in this browser
+          and is not a real reservation.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- TOAST MESSAGE -->
+    <div
+      class="toast"
+      id="toast"
+      role="status"
+      aria-live="polite">
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <span>© 2026 Jungle Routes</span>
+
+    <span>
+      Made for journeys across Karnataka ♥
+    </span>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>
