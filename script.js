@@ -46,6 +46,7 @@ const districts = [
 ===================================== */
 
 const busTemplates = [
+
   {
     operator: 'Jungle Express',
     type: 'AC Sleeper',
@@ -75,6 +76,7 @@ const busTemplates = [
     price: 699,
     tag: 'Comfort ride'
   }
+
 ];
 
 
@@ -120,12 +122,15 @@ function showToast(message) {
   if (!toast) return;
 
   toast.textContent = message;
+
   toast.classList.add('show');
 
   clearTimeout(showToast.timer);
 
   showToast.timer = setTimeout(() => {
+
     toast.classList.remove('show');
+
   }, 2600);
 
 }
@@ -144,9 +149,11 @@ function formatDate(dateString) {
 
   return new Date(`${dateString}T00:00:00`)
     .toLocaleDateString('en-IN', {
+
       day: '2-digit',
       month: 'short',
       year: 'numeric'
+
     });
 
 }
@@ -157,11 +164,13 @@ function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, character => {
 
     const replacements = {
+
       '&': '&amp;',
       '<': '&lt;',
       '>': '&gt;',
       '"': '&quot;',
       "'": '&#39;'
+
     };
 
     return replacements[character];
@@ -201,7 +210,9 @@ function showScreen(screenName) {
 
 
   const progress = $('journeyProgress');
+
   const logout = $('logoutButton');
+
 
   progress.classList.toggle(
     'hidden',
@@ -235,15 +246,17 @@ function showScreen(screenName) {
 
 
   window.scrollTo({
+
     top: 0,
     behavior: 'smooth'
+
   });
 
 }
 
 
 /* =====================================
-   INITIALIZE DISTRICTS AND DATE
+   INITIALIZE DISTRICTS
 ===================================== */
 
 function populateDistricts() {
@@ -251,9 +264,11 @@ function populateDistricts() {
   const options = districts.map(district => {
 
     return `
+
       <option value="${escapeHTML(district)}">
         ${escapeHTML(district)}
       </option>
+
     `;
 
   }).join('');
@@ -273,12 +288,15 @@ function populateDistricts() {
   $('toCity').value = 'Bengaluru Urban';
 
 
-  // Set minimum date to today using local time.
+  // Get today's local date.
   const now = new Date();
 
   const today = new Date(
+
     now.getTime() - now.getTimezoneOffset() * 60000
+
   ).toISOString().slice(0, 10);
+
 
   $('journeyDate').min = today;
 
@@ -294,6 +312,7 @@ function populateDistricts() {
 $('loginForm').addEventListener('submit', event => {
 
   event.preventDefault();
+
 
   state.userName = $('loginName').value.trim();
 
@@ -331,7 +350,7 @@ $('startSearchButton').addEventListener('click', () => {
 
 
 /* =====================================
-   SWAP SOURCE AND DESTINATION
+   SWAP LOCATIONS
 ===================================== */
 
 $('swapButton').addEventListener('click', () => {
@@ -339,6 +358,7 @@ $('swapButton').addEventListener('click', () => {
   const from = $('fromCity').value;
 
   const to = $('toCity').value;
+
 
   $('fromCity').value = to;
 
@@ -385,7 +405,10 @@ $('searchForm').addEventListener('submit', event => {
 
   today.setHours(0, 0, 0, 0);
 
-  const selectedDate = new Date(`${state.date}T00:00:00`);
+
+  const selectedDate =
+    new Date(`${state.date}T00:00:00`);
+
 
   if (selectedDate < today) {
 
@@ -410,9 +433,12 @@ $('searchForm').addEventListener('submit', event => {
 function buildBusResults() {
 
   const routeIndex = Math.abs(
+
     districts.indexOf(state.from) -
     districts.indexOf(state.to)
+
   );
+
 
   const adjustment = Math.min(routeIndex * 7, 180);
 
@@ -436,6 +462,7 @@ function buildBusResults() {
 
   $('resultsRouteTitle').textContent =
     `${state.from} → ${state.to}`;
+
 
   $('resultsDateText').textContent =
     `Journey date: ${formatDate(state.date)} · ${state.buses.length} sample buses`;
@@ -511,7 +538,7 @@ function buildBusResults() {
 
 
 /* =====================================
-   CHOOSE A BUS
+   SELECT BUS
 ===================================== */
 
 $('busResults').addEventListener('click', event => {
@@ -528,7 +555,9 @@ $('busResults').addEventListener('click', event => {
 function selectBus(busId) {
 
   state.selectedBus = state.buses.find(
+
     bus => bus.id === busId
+
   );
 
 
@@ -547,14 +576,17 @@ function selectBus(busId) {
 
 
   $('seatBusSummary').textContent =
+
     `${state.selectedBus.operator} · ${state.selectedBus.type} · ${state.selectedBus.departure} departure`;
 
 
   $('seatRouteSummary').textContent =
+
     `${state.from} → ${state.to} · ${formatDate(state.date)}`;
 
 
   $('seatPriceText').textContent =
+
     money(state.selectedBus.price);
 
 
@@ -603,7 +635,9 @@ function renderSeats() {
 
       const seatId = `${row}${letter}`;
 
+
       const isBooked = booked.has(seatId);
+
 
       const isSelected =
         state.selectedSeats.includes(seatId);
@@ -669,7 +703,7 @@ function renderSeats() {
   $('seatGrid').innerHTML = cabinHTML;
 
 
-  // Register clicks on available seats.
+  // Register available seat clicks.
   document.querySelectorAll('.seat:not(.booked)').forEach(button => {
 
     button.addEventListener('click', () => {
@@ -684,7 +718,7 @@ function renderSeats() {
 
 
 /* =====================================
-   SELECT OR UNSELECT A SEAT
+   SELECT OR UNSELECT SEATS
 ===================================== */
 
 function toggleSeat(seatId) {
@@ -708,12 +742,12 @@ function toggleSeat(seatId) {
 
     }
 
+
     state.selectedSeats.push(seatId);
 
   }
 
 
-  // Redraw seats to show the 3D selection animation.
   renderSeats();
 
   updateSeatSummary();
@@ -722,17 +756,20 @@ function toggleSeat(seatId) {
 
 
 /* =====================================
-   UPDATE SEAT SUMMARY AND FARE
+   UPDATE FARE
 ===================================== */
 
 function updateSeatSummary() {
 
   const seats = state.selectedSeats.length
+
     ? state.selectedSeats.join(', ')
+
     : 'None';
 
 
   const total =
+
     state.selectedSeats.length *
     (state.selectedBus?.price || 0);
 
@@ -743,13 +780,14 @@ function updateSeatSummary() {
 
 
   $('continuePassengersButton').disabled =
+
     state.selectedSeats.length === 0;
 
 }
 
 
 /* =====================================
-   CONTINUE TO PASSENGER DETAILS
+   PASSENGER DETAILS
 ===================================== */
 
 $('continuePassengersButton').addEventListener('click', () => {
@@ -770,13 +808,10 @@ $('continuePassengersButton').addEventListener('click', () => {
 });
 
 
-/* =====================================
-   CREATE PASSENGER FORM FIELDS
-===================================== */
-
 function renderPassengerFields() {
 
   $('passengerFields').innerHTML =
+
     state.selectedSeats.map((seat, index) => {
 
       return `
@@ -845,20 +880,28 @@ function renderPassengerFields() {
     }).join('');
 
 
-  // Booking summary.
   $('passengerRouteSummary').textContent =
+
     `${state.from} → ${state.to}`;
 
+
   $('passengerBusText').textContent =
+
     state.selectedBus.operator;
 
+
   $('passengerDateText').textContent =
+
     formatDate(state.date);
 
+
   $('passengerSeatsText').textContent =
+
     state.selectedSeats.join(', ');
 
+
   $('passengerTotalText').textContent =
+
     money(state.selectedSeats.length * state.selectedBus.price);
 
 
@@ -875,6 +918,7 @@ $('passengerForm').addEventListener('submit', event => {
 
   event.preventDefault();
 
+
   if (!state.selectedSeats.length || !state.selectedBus) {
 
     showToast('Your bus or seat selection is missing.');
@@ -888,15 +932,23 @@ $('passengerForm').addEventListener('submit', event => {
 
 
   const names = [
+
     ...form.querySelectorAll('[name="passengerName"]')
+
   ];
+
 
   const ages = [
+
     ...form.querySelectorAll('[name="passengerAge"]')
+
   ];
 
+
   const genders = [
+
     ...form.querySelectorAll('[name="passengerGender"]')
+
   ];
 
 
@@ -941,7 +993,9 @@ $('passengerForm').addEventListener('submit', event => {
 
 
   if (state.passengers.some(passenger =>
+
     passenger.age < 1 || passenger.age > 100
+
   )) {
 
     showToast('Please check passenger ages.');
@@ -963,6 +1017,7 @@ $('passengerForm').addEventListener('submit', event => {
 function confirmBooking() {
 
   state.bookingId =
+
     `JR${Date.now().toString().slice(-8)}`;
 
 
@@ -978,11 +1033,14 @@ function confirmBooking() {
 
     bus: state.selectedBus.operator,
 
+    busType: state.selectedBus.type,
+
     departure: state.selectedBus.departure,
 
     seats: [...state.selectedSeats],
 
     fare:
+
       state.selectedSeats.length *
       state.selectedBus.price,
 
@@ -995,25 +1053,35 @@ function confirmBooking() {
   };
 
 
-  // Store demo booking in this browser.
+  // Save demo booking in browser storage.
   try {
 
     const saved = JSON.parse(
+
       localStorage.getItem('jungleRoutesDemoBookings') || '[]'
+
     );
+
 
     saved.push(booking);
 
+
     localStorage.setItem(
+
       'jungleRoutesDemoBookings',
+
       JSON.stringify(saved)
+
     );
 
   } catch (error) {
 
     console.warn(
-      'The demo booking could not be saved in this browser.',
+
+      'The demo booking could not be saved.',
+
       error
+
     );
 
   }
@@ -1027,7 +1095,7 @@ function confirmBooking() {
 
 
 /* =====================================
-   DISPLAY TICKET
+   DISPLAY CONFIRMATION TICKET
 ===================================== */
 
 function renderTicket(booking) {
@@ -1050,18 +1118,347 @@ function renderTicket(booking) {
 
 
   $('ticketPassengers').textContent =
+
     booking.passengers.map(passenger => {
 
       return (
+
         `${passenger.name} · ` +
         `${passenger.age} years · ` +
         `${passenger.gender} · ` +
         `Seat ${passenger.seat}`
+
       );
 
     }).join('\n');
 
+
+  $('ticketPhone').textContent =
+
+    `Mobile: ${booking.phone}`;
+
+
+  $('ticketEmail').textContent =
+
+    `Email: ${booking.email}`;
+
 }
+
+
+/* =====================================
+   DOWNLOAD TICKET AS PDF
+===================================== */
+
+$('downloadTicketButton').addEventListener('click', () => {
+
+  // Check if a booking has been completed.
+  if (!state.bookingId || !state.selectedBus) {
+
+    showToast('Please complete a booking first.');
+
+    return;
+
+  }
+
+
+  // Check whether the PDF library has loaded.
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+
+    showToast(
+      'PDF library not loaded. Check your internet connection and refresh.'
+    );
+
+    return;
+
+  }
+
+
+  const { jsPDF } = window.jspdf;
+
+
+  const doc = new jsPDF({
+
+    orientation: 'portrait',
+
+    unit: 'mm',
+
+    format: 'a4'
+
+  });
+
+
+  // PAGE DIMENSIONS
+  const pageWidth = 210;
+
+  const pageHeight = 297;
+
+  const left = 18;
+
+  const right = 192;
+
+
+  // HEADER BACKGROUND
+  doc.setFillColor(18, 59, 43);
+
+  doc.rect(0, 0, pageWidth, 43, 'F');
+
+
+  // HEADER TITLE
+  doc.setTextColor(255, 255, 255);
+
+  doc.setFont('helvetica', 'bold');
+
+  doc.setFontSize(22);
+
+  doc.text('JUNGLE ROUTES', left, 19);
+
+
+  doc.setFont('helvetica', 'normal');
+
+  doc.setFontSize(10);
+
+  doc.text(
+    'Karnataka Bus Booking Ticket',
+    left,
+    28
+  );
+
+
+  doc.setFont('helvetica', 'bold');
+
+  doc.setFontSize(9);
+
+  doc.text(
+    'BOOKING CONFIRMED',
+    145,
+    24
+  );
+
+
+  // ROUTE INFORMATION
+  doc.setTextColor(30, 55, 40);
+
+  doc.setFont('helvetica', 'bold');
+
+  doc.setFontSize(17);
+
+  doc.text(state.from, left, 62);
+
+  doc.setFontSize(10);
+
+  doc.text('TO', 98, 62);
+
+  doc.setFontSize(17);
+
+  doc.text(state.to, 115, 62);
+
+
+  // DETAIL SECTION
+  let y = 85;
+
+
+  function addDetail(label, value) {
+
+    doc.setFont('helvetica', 'normal');
+
+    doc.setFontSize(10);
+
+    doc.setTextColor(110, 120, 110);
+
+    doc.text(label, left, y);
+
+
+    doc.setFont('helvetica', 'bold');
+
+    doc.setTextColor(30, 55, 40);
+
+    doc.text(
+      String(value || '-'),
+      75,
+      y,
+      { maxWidth: 115 }
+    );
+
+
+    y += 12;
+
+  }
+
+
+  addDetail('Booking ID', state.bookingId);
+
+  addDetail('Passenger / Account', state.userName);
+
+  addDetail('Journey Date', formatDate(state.date));
+
+  addDetail('Bus Operator', state.selectedBus.operator);
+
+  addDetail('Bus Type', state.selectedBus.type);
+
+  addDetail('Departure Time', state.selectedBus.departure);
+
+  addDetail('Selected Seats', state.selectedSeats.join(', '));
+
+  addDetail(
+    'Total Fare',
+    `INR ${state.selectedSeats.length * state.selectedBus.price}`
+  );
+
+
+  // SEPARATOR
+  y += 5;
+
+  doc.setDrawColor(190, 210, 185);
+
+  doc.line(left, y, right, y);
+
+  y += 13;
+
+
+  // PASSENGER HEADING
+  doc.setFont('helvetica', 'bold');
+
+  doc.setFontSize(14);
+
+  doc.setTextColor(18, 59, 43);
+
+  doc.text('PASSENGER DETAILS', left, y);
+
+  y += 12;
+
+
+  // PASSENGER DETAILS
+  doc.setFont('helvetica', 'normal');
+
+  doc.setFontSize(10);
+
+  doc.setTextColor(50, 65, 52);
+
+
+  state.passengers.forEach((passenger, index) => {
+
+    const passengerText =
+
+      `${index + 1}. ${passenger.name} | ` +
+      `Age: ${passenger.age} | ` +
+      `Gender: ${passenger.gender} | ` +
+      `Seat: ${passenger.seat}`;
+
+
+    const lines = doc.splitTextToSize(
+
+      passengerText,
+
+      170
+
+    );
+
+
+    // Start a new page if required.
+    if (y + lines.length * 6 > pageHeight - 45) {
+
+      doc.addPage();
+
+      y = 25;
+
+    }
+
+
+    doc.text(lines, left, y);
+
+    y += lines.length * 6 + 4;
+
+  });
+
+
+  // CONTACT INFORMATION
+  y += 6;
+
+
+  if (y > pageHeight - 50) {
+
+    doc.addPage();
+
+    y = 25;
+
+  }
+
+
+  doc.setDrawColor(190, 210, 185);
+
+  doc.line(left, y, right, y);
+
+  y += 12;
+
+
+  doc.setFont('helvetica', 'bold');
+
+  doc.setFontSize(11);
+
+  doc.setTextColor(18, 59, 43);
+
+  doc.text('CONTACT INFORMATION', left, y);
+
+
+  y += 9;
+
+
+  doc.setFont('helvetica', 'normal');
+
+  doc.setFontSize(10);
+
+  doc.setTextColor(50, 65, 52);
+
+  doc.text(`Mobile: ${state.contactPhone}`, left, y);
+
+  y += 7;
+
+  doc.text(`Email: ${state.contactEmail}`, left, y);
+
+
+  // FOOTER ON EVERY PAGE
+  const totalPages = doc.getNumberOfPages();
+
+
+  for (let page = 1; page <= totalPages; page++) {
+
+    doc.setPage(page);
+
+
+    doc.setFillColor(18, 59, 43);
+
+    doc.rect(0, 278, pageWidth, 19, 'F');
+
+
+    doc.setTextColor(255, 255, 255);
+
+    doc.setFont('helvetica', 'normal');
+
+    doc.setFontSize(9);
+
+
+    doc.text(
+      'Thank you for travelling with Jungle Routes!',
+      pageWidth / 2,
+      289,
+      { align: 'center' }
+    );
+
+  }
+
+
+  // DOWNLOAD PDF
+  const fileName =
+
+    `Jungle-Routes-${state.bookingId}.pdf`;
+
+
+  doc.save(fileName);
+
+
+  showToast('Your ticket PDF is downloading!');
+
+});
 
 
 /* =====================================
@@ -1098,8 +1495,11 @@ $('newSearchButton').addEventListener('click', () => {
 
   state.passengers = [];
 
+  state.bookingId = '';
+
 
   $('passengerForm').reset();
+
 
   $('contactEmail').value = state.userEmail;
 
@@ -1125,7 +1525,11 @@ $('logoutButton').addEventListener('click', () => {
 
   state.passengers = [];
 
+  state.bookingId = '';
+
+
   $('loginForm').reset();
+
 
   showScreen('login');
 
