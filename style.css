@@ -804,7 +804,7 @@ h2 {
 }
 
 
-/* WINDSHIELD / DRIVER AREA */
+/* WINDSHIELD */
 
 .bus-front {
   min-height: 95px;
@@ -891,8 +891,7 @@ h2 {
 
 .cabin-row {
   display: grid;
-  grid-template-columns:
-    minmax(0,1fr) 30px minmax(0,1fr);
+  grid-template-columns: minmax(0,1fr) 30px minmax(0,1fr);
   align-items: center;
   gap: 5px;
   position: relative;
@@ -900,8 +899,6 @@ h2 {
   transform-style: preserve-3d;
   transition: transform .3s ease;
 }
-
-/* Perspective effect */
 
 .cabin-row:nth-child(1) { transform: scale(.90); }
 .cabin-row:nth-child(2) { transform: scale(.92); }
@@ -923,7 +920,7 @@ h2 {
 }
 
 
-/* WALKING AISLE */
+/* AISLE */
 
 .aisle-mark {
   height: 58px;
@@ -938,7 +935,7 @@ h2 {
 }
 
 
-/* INDIVIDUAL SEAT */
+/* SEAT */
 
 #seatGrid .seat {
   appearance: none;
@@ -951,13 +948,11 @@ h2 {
   background: transparent;
   cursor: pointer;
   transform-style: preserve-3d;
-  transition:
-    transform .25s ease,
-    filter .25s ease;
+  transition: transform .25s ease, filter .25s ease;
 }
 
 
-/* SEAT BACKREST */
+/* BACKREST */
 
 .seat-back {
   position: absolute;
@@ -975,7 +970,7 @@ h2 {
 }
 
 
-/* SEAT CUSHION */
+/* CUSHION */
 
 .seat-cushion {
   position: absolute;
@@ -985,10 +980,7 @@ h2 {
   height: 17px;
   border-radius: 7px 7px 10px 10px;
   background: linear-gradient(180deg,#a8c58f,#688e5d);
-  transform:
-    perspective(80px)
-    rotateX(15deg)
-    translateZ(10px);
+  transform: perspective(80px) rotateX(15deg) translateZ(10px);
   box-shadow: 0 4px 0 #496b44;
 }
 
@@ -1032,7 +1024,7 @@ h2 {
 }
 
 
-/* HOVER EFFECT */
+/* SEAT HOVER */
 
 #seatGrid .seat:hover:not(.booked) {
   transform: translateY(-5px) rotateX(-7deg);
@@ -1040,7 +1032,7 @@ h2 {
 }
 
 
-/* SELECTED SEAT */
+/* SELECTED */
 
 #seatGrid .seat.selected .seat-back {
   background: linear-gradient(145deg,#5bbd75,#087b3d);
@@ -1079,7 +1071,7 @@ h2 {
 }
 
 
-/* BOOKED SEAT */
+/* BOOKED SEATS */
 
 #seatGrid .seat.booked {
   cursor: not-allowed;
@@ -1103,7 +1095,7 @@ h2 {
 }
 
 
-/* REAR */
+/* CABIN REAR */
 
 .cabin-end {
   text-align: center;
@@ -1117,7 +1109,7 @@ h2 {
 }
 
 
-/* LEGEND */
+/* SEAT LEGEND */
 
 .seat-legend {
   display: flex;
@@ -1156,7 +1148,7 @@ h2 {
 }
 
 
-/* SEAT SUMMARY */
+/* SUMMARY */
 
 .seat-summary-card h3,
 .contact-fields h3 {
@@ -1270,6 +1262,10 @@ h2 {
 
 .passenger-summary {
   height: max-content;
+}
+
+.passenger-form-card {
+  min-width: 0;
 }
 
 
@@ -1410,6 +1406,14 @@ h2 {
   white-space: pre-line;
 }
 
+.ticket-contact {
+  padding: 0 20px 18px;
+  display: grid;
+  gap: 5px;
+  color: #657267;
+  font-size: 10px;
+}
+
 .ticket-foot {
   padding: 13px 20px;
   background: #f4f7f1;
@@ -1418,11 +1422,19 @@ h2 {
   text-align: center;
 }
 
+
+/* CONFIRMATION BUTTONS */
+
 .confirmation-actions {
   display: flex;
   justify-content: center;
   gap: 12px;
+  flex-wrap: wrap;
   margin: 22px 0 0;
+}
+
+.confirmation-actions button {
+  flex: 1 1 150px;
 }
 
 
@@ -1678,8 +1690,7 @@ h2 {
   }
 
   .cabin-row {
-    grid-template-columns:
-      minmax(0,1fr) 22px minmax(0,1fr);
+    grid-template-columns: minmax(0,1fr) 22px minmax(0,1fr);
   }
 
   .seat-pair {
